@@ -6,7 +6,7 @@ from django.conf import settings
 from django.core.mail import EmailMessage
 from django.utils import timezone
 from django.urls import reverse
-from django.shortcuts import render, redirect
+
 from django.http import JsonResponse
 import json
 import random
@@ -296,8 +296,11 @@ def registerview(request):
 
     return render(request, 'register.html')
 
+import logging
 
+logger = logging.getLogger(__name__)
 def loginPage(request):
+    
     # If user is already logged in, redirect to home
     if request.user.is_authenticated:
         return redirect('home')
@@ -324,6 +327,8 @@ def loginPage(request):
         return redirect('login')
 
     return render(request, 'login.html')
+    
+   
 
 
 def indexview(request):
