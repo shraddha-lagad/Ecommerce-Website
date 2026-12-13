@@ -1,6 +1,7 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from django.contrib.auth.decorators import login_required
 
 from .views import (
     home, shop, product, product_detail, cart, checkout, payment, wishlist, orders, profile,
@@ -28,7 +29,7 @@ router.register(r'wishlist', WishlistViewSet, basename='api-wishlist')
 
 urlpatterns = [
     # ──── MAIN PAGES ────────────────────────────────────────────────────
-    path('', home, name='home'),
+   path('', login_required(home), name='home'),
     path('shop/', shop, name='shop'),
     path('product/', product, name='product'),
     path('product-detail/', product_detail, name='product_detail'),

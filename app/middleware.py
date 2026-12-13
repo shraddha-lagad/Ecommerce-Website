@@ -20,8 +20,8 @@ class AuthenticationMiddleware:
     
     # URLs that don't require authentication
     WHITELIST = [
-        'home',
-        'shop',
+        # 'home',
+        # 'shop',
         'product',
         'product_detail',
         'login',

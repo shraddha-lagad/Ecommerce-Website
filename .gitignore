@@ -40,7 +40,7 @@ local_settings.py
 db.sqlite3
 /media/
 /static/
-
+staticfiles/
 # Environment variables
 .env
 .env.local
