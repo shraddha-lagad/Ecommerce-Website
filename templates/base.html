@@ -1,0 +1,82 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}GirlsAuraa{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=20260928-overlay">
+    <link rel="stylesheet" href="{% static 'responsive.css' %}?v=20260921">
+  </head>
+
+  <body data-page="{% block page %}{% endblock %}">
+    <div class="announcement">Free delivery on orders above ₹999 · Welcome to GirlsAuraa</div>
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="{% url 'home' %}">Girls<span>Auraa</span></a>
+        <button class="menu-button" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <div class="nav-links">
+          <a href="{% url 'home' %}">Home</a><a href="{% url 'shop' %}">Shop</a>
+          <a href="{% url 'shop' %}?category=saree">Clothing</a><a href="{% url 'shop' %}?category=skincare">Skincare</a>
+        </div>
+        <form class="nav-search" action="{% url 'shop' %}" method="get">
+          <input name="q" type="search" placeholder="Search for dresses, skincare, tops and more">
+          <button type="submit" aria-label="Search products">⌕</button>
+        </form>
+        <div class="nav-actions">
+          {% if user.is_authenticated %}
+          <!-- User is logged in: Show Logout form -->
+          <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="login-link"
+              style="background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; font-size: inherit;">Logout</button>
+          </form>
+          {% else %}
+          <!-- User is not logged in: Show Login link -->
+          <a class="login-link" href="{% url 'login' %}">Login</a>
+          {% endif %}
+          <a class="icon-link" href="{% url 'wishlist' %}" aria-label="Wishlist">♡<b class="badge"
+              id="wishBadge">0</b></a>
+          <a class="icon-link" href="{% url 'cart' %}" aria-label="Cart">🛍<b class="badge" id="cartBadge">0</b></a>
+        </div>
+      </div>
+    </nav>
+    {% block content %}{% endblock %}
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><a class="brand" href="{% url 'home' %}" style="color:#fff">Girls<span>Auraa</span></a>
+          <p>Thoughtfully curated fashion and skincare for your everyday glow.</p>
+        </div>
+        <div>
+          <h4>Shop</h4><a href="{% url 'shop' %}">All Products</a><a
+            href="{% url 'shop' %}?category=saree">Clothing</a><a
+            href="{% url 'shop' %}?category=skincare">Skincare</a>
+        </div>
+        <div>
+          <h4>Help</h4><a href="{% url 'profile' %}">My Account</a><a href="{% url 'orders' %}">My Orders</a><a
+            href="{% url 'cart' %}">Shopping Bag</a>
+        </div>
+        <div>
+          <h4>Follow us</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Facebook</a>
+        </div>
+      </div>
+      <div class="container copyright">© 2026 GirlsAuraa. Frontend demonstration only.</div>
+    </footer>
+    <script>
+      window.GirlsAuraaUrls = {
+        home: "{% url 'home' %}", shop: "{% url 'shop' %}", product: "{% url 'product' %}",
+        cart: "{% url 'cart' %}", checkout: "{% url 'checkout' %}", payment: "{% url 'payment' %}",
+        wishlist: "{% url 'wishlist' %}", orders: "{% url 'orders' %}", profile: "{% url 'profile' %}"
+      };
+    </script>
+    <script src="{% static 'api.js' %}?v=20261211-drf"></script>
+    <script src="{% static 'products.js' %}?v=20260921"></script>
+    <script src="{% static 'cart.js' %}?v=20261010-cartfix"></script>
+    <script src="{% static 'wishlist.js' %}?v=20260921"></script>
+    <script src="{% static 'ui.js' %}?v=20260921"></script>
+    {% block page_scripts %}{% endblock %}
+  </body>
+
+</html>

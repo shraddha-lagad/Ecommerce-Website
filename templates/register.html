@@ -1,0 +1,123 @@
+{# Static tags are available project-wide. #}
+{% extends 'base.html' %}
+{% load static %}
+{% load socialaccount %}
+
+{% block title %}Register | GirlsAuraa{% endblock %}
+
+{% block content %}
+<main class="container auth-wrap">
+    <section class="auth-card">
+        <div class="eyebrow">Join GirlsAuraa</div>
+        <h1>Make it yours.</h1>
+        <p>Create an account for your fashion and beauty edit.</p>
+
+        <!-- Display error messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Registration Form -->
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input 
+                    type="text" 
+                    id="firstName"
+                    name="firstName"
+                    required
+                    placeholder="John"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input 
+                    type="text" 
+                    id="lastName"
+                    name="lastName"
+                    required
+                    placeholder="Doe"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username"
+                    name="username" 
+                    required 
+                    placeholder="your_username"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password"
+                    name="password" 
+                    minlength="6" 
+                    required 
+                    placeholder="At least 6 characters"
+                    class="form-control"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    minlength="6"
+                    required
+                    placeholder="Repeat password"
+                    class="form-control"
+                >
+            </div>
+
+            <button type="submit" class="btn full-btn">Create account</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <!-- Google OAuth Button for Signup -->
+        <a href="{% provider_login_url 'google' %}" class="btn google full-btn">
+            G&nbsp; Sign up with Google
+        </a>
+
+        <p style="text-align:center">
+            Already have an account? <a class="text-link" href="{% url 'login' %}">Login</a>
+        </p>
+    </section>
+</main>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{% static 'auth.js' %}"></script>
+{% endblock %}

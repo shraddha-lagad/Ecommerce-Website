@@ -1,0 +1,595 @@
+{# Static tags are available project-wide. #}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wishlist | GirlsAuraa{% endblock %}
+{% block page %}wishlist{% endblock %}
+{% block content %}
+<main class="container section">
+    <div class="eyebrow">Saved for later</div>
+    <h1 class="page-title">My wishlist</h1>
+    
+    <!-- Wishlist Items Container -->
+    <div id="wishlistContent">
+        {% if is_authenticated %}
+            {% if wishlist_items %}
+                <div class="product-grid">
+                    {% for item in wishlist_items %}
+                        <article class="product-card" data-product-id="{{ item.product.id }}">
+                            <!-- Discount Badge -->
+                            {% if item.product.discount_price and item.product.discount_price < item.product.price %}
+                                <span class="product-offer">
+                                    SALE
+                                </span>
+                            {% endif %}
+                            
+                            <!-- Remove from Wishlist Button -->
+                            <button class="heart saved" aria-label="Remove from wishlist" onclick="removeWishlistItem({{ item.product.id }})" style="cursor: pointer; background: none; border: none; font-size: 24px; color: #dc3545; padding: 0;">♥</button>
+                            
+                            <!-- Product Image Container -->
+                            <div class="wishlist-image-container">
+                                <a href="/product-detail/?id={{ item.product.id }}" class="wishlist-image-link">
+                                    {% if item.product.product_img %}
+                                        <img 
+                                            src="{{ item.product.product_img.url }}" 
+                                            alt="{{ item.product.product_name }}"
+                                            class="wishlist-product-img"
+                                            loading="lazy"
+                                        >
+                                    {% else %}
+                                        <img 
+                                            src="{% static 'placeholder.jpg' %}" 
+                                            alt="Placeholder"
+                                            class="wishlist-product-img"
+                                        >
+                                    {% endif %}
+                                </a>
+                            </div>
+                            
+                            <!-- Product Info -->
+                            <div class="product-info">
+                                <h3>{{ item.product.product_name }}</h3>
+                                
+                                <!-- Pricing -->
+                                <div class="price">
+                                    {% if item.product.discount_price and item.product.discount_price < item.product.price %}
+                                        <span class="current-price">₹{{ item.product.discount_price|floatformat:2 }}</span>
+                                        <span class="old-price">₹{{ item.product.price|floatformat:2 }}</span>
+                                    {% else %}
+                                        <span class="current-price">₹{{ item.product.price|floatformat:2 }}</span>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Delivery Note -->
+                                <p class="delivery-note">Free delivery</p>
+                                
+                                <!-- Add to Cart Button -->
+                                <button class="card-add" onclick="addToCart({{ item.product.id }})">Add to Cart</button>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">
+                    <div style="font-size: 64px; margin-bottom: 16px;">💝</div>
+                    <h2>Your wishlist is feeling a little empty.</h2>
+                    <p>Start adding products to save them for later</p>
+                    <a class="btn" href="/shop/">Discover products</a>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty">
+                <div style="font-size: 64px; margin-bottom: 16px;">🔐</div>
+                <h2>Please login to view your wishlist.</h2>
+                <p>Login to access your saved products</p>
+                <a class="btn" href="/login/?next=/wishlist/">Login</a>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   WISHLIST PAGE STYLES - GirlsAuraa
+   ══════════════════════════════════════════════════════════════ */
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    position: relative;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+}
+
+/* DISCOUNT BADGE */
+.product-offer {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 10;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+/* WISHLIST HEART BUTTON */
+.heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+    cursor: pointer;
+    font-size: 24px;
+    color: #dc3545;
+    transition: transform 0.2s ease, text-shadow 0.2s ease;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 50%;
+}
+
+.heart:hover {
+    transform: scale(1.15);
+    text-shadow: 0 0 8px rgba(220, 53, 69, 0.4);
+}
+
+.heart:active {
+    transform: scale(0.95);
+}
+
+/* IMAGE CONTAINER - PERFECT FIT */
+.wishlist-image-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f8f8 0%, #f5f5f5 100%);
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+}
+
+/* IMAGE LINK WRAPPER */
+.wishlist-image-link {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+/* PRODUCT IMAGE - PROFESSIONAL FIT */
+.wishlist-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.wishlist-image-link:hover .wishlist-product-img {
+    transform: scale(1.05);
+}
+
+/* PRODUCT INFO SECTION */
+.product-info {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* PRODUCT NAME */
+.product-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    color: #1a1a1a;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* PRICE CONTAINER */
+.price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+/* CURRENT PRICE */
+.current-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0066cc;
+}
+
+/* ORIGINAL PRICE */
+.old-price {
+    font-size: 13px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* DELIVERY INFO */
+.delivery-note {
+    font-size: 12px;
+    color: #666;
+    margin: 2px 0 8px 0;
+    font-weight: 500;
+}
+
+/* ADD TO CART BUTTON */
+.card-add {
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: auto;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.2);
+}
+
+.card-add:hover {
+    background: linear-gradient(135deg, #0052a3 0%, #003d7a 100%);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+    transform: translateY(-1px);
+}
+
+.card-add:active {
+    transform: translateY(0);
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty h2 {
+    font-size: 24px;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.empty p {
+    color: #999;
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+/* PRIMARY BUTTON */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.2);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #0052a3 0%, #003d7a 100%);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .wishlist-image-container {
+        height: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+    }
+
+    .wishlist-image-container {
+        height: 240px;
+    }
+
+    .product-info {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .product-info h3 {
+        font-size: 13px;
+    }
+
+    .current-price {
+        font-size: 16px;
+    }
+
+    .card-add {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .wishlist-image-container {
+        height: 200px;
+    }
+
+    .product-info {
+        padding: 10px;
+        gap: 4px;
+    }
+
+    .product-info h3 {
+        font-size: 12px;
+    }
+
+    .current-price {
+        font-size: 14px;
+    }
+
+    .old-price {
+        font-size: 11px;
+    }
+
+    .delivery-note {
+        font-size: 11px;
+    }
+
+    .card-add {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ANIMATION */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+</style>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   WISHLIST JAVASCRIPT FUNCTIONALITY
+   ══════════════════════════════════════════════════════════════ */
+
+/**
+ * Remove product from wishlist
+ * @param {number} productId - Product ID to remove
+ */
+function removeWishlistItem(productId) {
+    if (confirm('Remove this item from wishlist?')) {
+        fetch('/api/v1/wishlist/toggle/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            credentials: 'include',
+            body: JSON.stringify({ product_id: productId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Animate and remove the card
+                const card = document.querySelector(`[data-product-id="${productId}"]`);
+                if (card) {
+                    card.style.animation = 'fadeOut 0.3s ease forwards';
+                    setTimeout(() => {
+                        card.remove();
+                        // Reload if no items left
+                        if (document.querySelectorAll('.product-card').length === 0) {
+                            location.reload();
+                        }
+                    }, 300);
+                }
+            } else {
+                alert('Failed to remove item from wishlist');
+            }
+        })
+        .catch(error => {
+            console.error('Error removing wishlist item:', error);
+            alert('Error removing item from wishlist');
+        });
+    }
+}
+
+/**
+ * Add product to cart from wishlist
+ * @param {number} productId - Product ID to add
+ */
+function addToCart(productId) {
+    fetch('/api/v1/cart/add_item/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+        },
+        credentials: 'include',
+        body: JSON.stringify({ product_id: productId, quantity: 1 })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            showNotification('Product added to cart! 🛒', 'success');
+        } else {
+            showNotification('Failed to add product to cart', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error adding to cart:', error);
+        showNotification('Error adding product to cart', 'error');
+    });
+}
+
+/**
+ * Show notification message
+ * @param {string} message - Message to display
+ * @param {string} type - Notification type (success/error/info)
+ */
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.textContent = message;
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.style.animation = 'fadeOut 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Add animation styles
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+            transform: scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 16px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        z-index: 1000;
+        animation: slideIn 0.3s ease forwards;
+        font-size: 14px;
+    }
+
+    .notification-success {
+        background: #4caf50;
+        color: white;
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .notification-error {
+        background: #f44336;
+        color: white;
+        box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+    }
+
+    .notification-info {
+        background: #2196f3;
+        color: white;
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    }
+
+    @media (max-width: 480px) {
+        .notification {
+            top: 10px;
+            right: 10px;
+            left: 10px;
+            padding: 12px 16px;
+            font-size: 13px;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Wishlist page loaded successfully');
+});
+</script>
+
+{{ product_catalog|json_script:"product-catalog" }}
+{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'script.js' %}?v=20261010-wishlistfix"></script>
+{% endblock %}

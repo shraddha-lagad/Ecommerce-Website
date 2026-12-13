@@ -1,0 +1,2045 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - GirlsAuraa{% endblock %}
+
+{% block content %}
+<div class="checkout-wrapper">
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Shipping Address</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Shipping Method</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Payment</div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Review Order</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Checkout Layout -->
+    <div class="checkout-container">
+        <!-- Left Section: Checkout Form (70%) -->
+        <div class="checkout-left">
+            <form id="checkout-form" class="checkout-form">
+                {% csrf_token %}
+
+                <!-- STEP 1: Shipping Address -->
+                <div class="checkout-step active" data-step="1">
+                    <div class="step-header">
+                        <h2 class="step-title">📍 Shipping Address</h2>
+                        <p class="step-subtitle">Where should we deliver your order?</p>
+                    </div>
+
+                    <div class="form-section">
+                        <!-- Name Row -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first_name" class="form-label">
+                                    First Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="first_name" 
+                                    name="first_name" 
+                                    class="form-input" 
+                                    placeholder="John"
+                                    value="{{ user_data.first_name|default:'' }}"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="last_name" class="form-label">
+                                    Last Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="last_name" 
+                                    name="last_name" 
+                                    class="form-input" 
+                                    placeholder="Doe"
+                                    value="{{ user_data.last_name|default:'' }}"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email & Phone Row -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    Email <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-input" 
+                                    placeholder="john@example.com"
+                                    value="{{ user_data.email|default:'' }}"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">
+                                    Phone Number <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    class="form-input" 
+                                    placeholder="9876543210"
+                                    pattern="[0-9]{10}"
+                                    maxlength="10"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Street Address -->
+                        <div class="form-group">
+                            <label for="street_address" class="form-label">
+                                Street Address <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="street_address" 
+                                name="street_address" 
+                                class="form-input" 
+                                placeholder="123 Main Street"
+                                required
+                            >
+                            <span class="form-error"></span>
+                        </div>
+
+                        <!-- Apartment/Suite (Optional) -->
+                        <div class="form-group">
+                            <label for="apartment" class="form-label">
+                                Apartment, Suite, Floor (Optional)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="apartment" 
+                                name="apartment" 
+                                class="form-input" 
+                                placeholder="Apt 4B, Suite 100"
+                            >
+                        </div>
+
+                        <!-- City, State, Zip Row -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city" class="form-label">
+                                    City <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="city" 
+                                    name="city" 
+                                    class="form-input" 
+                                    placeholder="Mumbai"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="state" class="form-label">
+                                    State <span class="required">*</span>
+                                </label>
+                                <select id="state" name="state" class="form-input" required>
+                                    <option value="">Select State</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Chhattisgarh">Chhattisgarh</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                    <option value="Jharkhand">Jharkhand</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Manipur">Manipur</option>
+                                    <option value="Meghalaya">Meghalaya</option>
+                                    <option value="Mizoram">Mizoram</option>
+                                    <option value="Nagaland">Nagaland</option>
+                                    <option value="Odisha">Odisha</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Sikkim">Sikkim</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Tripura">Tripura</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Uttarakhand">Uttarakhand</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                </select>
+                                <span class="form-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="postal_code" class="form-label">
+                                    Postal Code <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="postal_code" 
+                                    name="postal_code" 
+                                    class="form-input" 
+                                    placeholder="400001"
+                                    pattern="[0-9]{6}"
+                                    maxlength="6"
+                                    required
+                                >
+                                <span class="form-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Billing Address Checkbox -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input 
+                                    type="checkbox" 
+                                    id="billing_same" 
+                                    name="billing_same" 
+                                    checked
+                                >
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-text">Use as billing address</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary btn-next" data-next-step="2">
+                            Continue to Shipping Method
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Shipping Method -->
+                <div class="checkout-step" data-step="2">
+                    <div class="step-header">
+                        <h2 class="step-title">🚚 Shipping Method</h2>
+                        <p class="step-subtitle">How fast do you need it?</p>
+                    </div>
+
+                    <div class="form-section">
+                        <div id="shipping-methods-container" class="shipping-methods">
+                            <div class="loading-spinner">
+                                <p>Loading shipping methods...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary btn-back" data-prev-step="1">
+                            <span class="btn-arrow">←</span> Back
+                        </button>
+                        <button type="button" class="btn btn-primary btn-next" data-next-step="3">
+                            Continue to Payment
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Payment Method -->
+                <div class="checkout-step" data-step="3">
+                    <div class="step-header">
+                        <h2 class="step-title">💳 Payment Method</h2>
+                        <p class="step-subtitle">Choose your preferred payment method</p>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="payment-methods">
+                            <label class="payment-option recommended" data-method="razorpay">
+                                <input type="radio" name="payment_method" value="razorpay" checked>
+                                <div class="payment-option-content">
+                                    <span class="payment-icon">⭐</span>
+                                    <div class="payment-details">
+                                        <span class="payment-title">All Payment Methods (Recommended)</span>
+                                        <span class="payment-desc">Card, UPI, Net Banking, Wallets</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-option" data-method="card">
+                                <input type="radio" name="payment_method" value="card">
+                                <div class="payment-option-content">
+                                    <span class="payment-icon">💳</span>
+                                    <div class="payment-details">
+                                        <span class="payment-title">Debit/Credit Card</span>
+                                        <span class="payment-desc">Visa, Mastercard, RuPay</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-option" data-method="upi">
+                                <input type="radio" name="payment_method" value="upi">
+                                <div class="payment-option-content">
+                                    <span class="payment-icon">📱</span>
+                                    <div class="payment-details">
+                                        <span class="payment-title">UPI</span>
+                                        <span class="payment-desc">Google Pay, PhonePe, Paytm</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-option" data-method="netbanking">
+                                <input type="radio" name="payment_method" value="netbanking">
+                                <div class="payment-option-content">
+                                    <span class="payment-icon">🏦</span>
+                                    <div class="payment-details">
+                                        <span class="payment-title">Net Banking</span>
+                                        <span class="payment-desc">All Indian banks supported</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="payment-option" data-method="wallet">
+                                <input type="radio" name="payment_method" value="wallet">
+                                <div class="payment-option-content">
+                                    <span class="payment-icon">💰</span>
+                                    <div class="payment-details">
+                                        <span class="payment-title">Digital Wallets</span>
+                                        <span class="payment-desc">Paytm, Amazon Pay, Airtel Money</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary btn-back" data-prev-step="2">
+                            <span class="btn-arrow">←</span> Back
+                        </button>
+                        <button type="button" class="btn btn-primary btn-next" data-next-step="4">
+                            Review Order
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Review Order -->
+                <div class="checkout-step" data-step="4">
+                    <div class="step-header">
+                        <h2 class="step-title">✓ Review Your Order</h2>
+                        <p class="step-subtitle">Please verify everything before placing your order</p>
+                    </div>
+
+                    <div class="form-section review-section">
+                        <!-- Shipping Summary -->
+                        <div class="review-card">
+                            <h3 class="review-card-title">Shipping Address</h3>
+                            <div id="review-shipping" class="review-content">
+                                <p id="review-shipping-text">Loading...</p>
+                            </div>
+                            <button type="button" class="edit-btn btn-link" data-edit-step="1">Edit</button>
+                        </div>
+
+                        <!-- Shipping Method Summary -->
+                        <div class="review-card">
+                            <h3 class="review-card-title">Shipping Method</h3>
+                            <div id="review-method" class="review-content">
+                                <p id="review-method-text">Loading...</p>
+                            </div>
+                            <button type="button" class="edit-btn btn-link" data-edit-step="2">Edit</button>
+                        </div>
+
+                        <!-- Payment Method Summary -->
+                        <div class="review-card">
+                            <h3 class="review-card-title">Payment Method</h3>
+                            <div id="review-payment" class="review-content">
+                                <p id="review-payment-text">Loading...</p>
+                            </div>
+                            <button type="button" class="edit-btn btn-link" data-edit-step="3">Edit</button>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree_terms" name="agree_terms" required>
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-text">
+                                    I agree to the <a href="#" class="link">Terms & Conditions</a> and 
+                                    <a href="#" class="link">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Final Action Buttons -->
+                    <div class="form-actions final-actions">
+                        <button type="button" class="btn btn-secondary btn-back" data-prev-step="3">
+                            <span class="btn-arrow">←</span> Back
+                        </button>
+                        <button type="submit" id="place-order-btn" class="btn btn-success">
+                            🛒 Place Order
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Section: Order Summary (30%) - Sticky -->
+        <aside class="checkout-right">
+            <div class="order-summary-card sticky">
+                <div class="order-summary-header">
+                    <h3 class="order-summary-title">Order Summary</h3>
+                    <a href="{% url 'view_cart' %}" class="edit-cart-link">Edit Cart</a>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="cart-items-container">
+                    <div id="cart-items-list" class="cart-items">
+                        <div class="loading-state">
+                            <p>Loading items...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span class="price-label">Subtotal:</span>
+                        <span class="price-value" id="summary-subtotal">₹0.00</span>
+                    </div>
+
+                    <div class="price-row discount-row" id="discount-row" style="display:none;">
+                        <span class="price-label">Discount:</span>
+                        <span class="price-value discount" id="summary-discount">-₹0.00</span>
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price-label">Shipping:</span>
+                        <span class="price-value" id="summary-shipping">FREE</span>
+                    </div>
+
+                    <div class="price-row">
+                        <span class="price-label">Tax (18%):</span>
+                        <span class="price-value" id="summary-tax">₹0.00</span>
+                    </div>
+
+                    <div class="price-row total-row">
+                        <span class="price-label">Total:</span>
+                        <span class="price-value total" id="summary-total">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Coupon Section -->
+                <div class="coupon-section">
+                    <div class="coupon-input-group">
+                        <input 
+                            type="text" 
+                            id="coupon-code-input" 
+                            class="form-input coupon-input" 
+                            placeholder="Have a coupon code?"
+                            maxlength="50"
+                        >
+                        <button type="button" class="btn btn-secondary coupon-btn" id="apply-coupon-btn">
+                            Apply
+                        </button>
+                    </div>
+                    <div id="coupon-message" class="coupon-message" style="display:none;"></div>
+                </div>
+
+                <!-- Order Notes -->
+                <div class="order-notes-section">
+                    <textarea 
+                        id="order-notes" 
+                        class="form-input" 
+                        placeholder="Add delivery instructions (optional)"
+                        maxlength="500"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="badge">🔒 Secure Checkout</div>
+                    <div class="badge">📦 Free Returns</div>
+                    <div class="badge">✓ 100% Authentic</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<style>
+/* ============================================================
+   CHECKOUT PAGE STYLES - GirlsAuraa
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #E8A3B8;
+    --primary-dark: #d4859d;
+    --secondary: #f5f5f5;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --border: #e0e0e0;
+    --success: #4caf50;
+    --error: #f44336;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f9f9f9;
+    color: var(--text-dark);
+}
+
+.checkout-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff9fb 0%, #f5f5f5 100%);
+    padding: 20px;
+}
+
+/* ────────────────────────────────────────────────────────
+   PROGRESS INDICATOR
+   ──────────────────────────────────────────────────────── */
+
+.progress-container {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+}
+
+.progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active,
+.progress-step.completed {
+    opacity: 1;
+}
+
+.step-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    background: #f0f0f0;
+    color: var(--text-light);
+    border: 2px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.progress-step.active .step-circle {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(232, 163, 184, 0.2);
+}
+
+.progress-step.completed .step-circle {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+
+.step-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    max-width: 100px;
+}
+
+.progress-step.active .step-label,
+.progress-step.completed .step-label {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.progress-line {
+    width: 40px;
+    height: 2px;
+    background: var(--border);
+    transition: background 0.3s ease;
+}
+
+.progress-step.completed + .progress-line {
+    background: var(--success);
+}
+
+/* ────────────────────────────────────────────────────────
+   MAIN LAYOUT
+   ──────────────────────────────────────────────────────── */
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.checkout-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-right {
+    position: relative;
+}
+
+/* ────────────────────────────────────────────────────────
+   CHECKOUT STEPS
+   ──────────────────────────────────────────────────────── */
+
+.checkout-step {
+    display: none;
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    animation: slideIn 0.3s ease;
+}
+
+.checkout-step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.step-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.step-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* ────────────────────────────────────────────────────────
+   FORMS
+   ──────────────────────────────────────────────────────── */
+
+.form-section {
+    margin-bottom: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.required {
+    color: var(--error);
+}
+
+.form-input {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(232, 163, 184, 0.1);
+    background: #fafafa;
+}
+
+.form-input::placeholder {
+    color: #bbb;
+}
+
+select.form-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 36px;
+}
+
+.form-error {
+    font-size: 12px;
+    color: var(--error);
+    display: none;
+}
+
+.form-error.show {
+    display: block;
+}
+
+/* ────────────────────────────────────────────────────────
+   CHECKBOXES
+   ──────────────────────────────────────────────────────── */
+
+.checkbox-group {
+    margin-top: 20px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-dark);
+    user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-top: 2px;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+    content: "✓";
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.checkbox-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* ────────────────────────────────────────────────────────
+   SHIPPING METHODS
+   ──────────────────────────────────────────────────────── */
+
+.shipping-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shipping-method {
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shipping-method:hover {
+    border-color: var(--primary);
+    background: rgba(232, 163, 184, 0.05);
+}
+
+.shipping-method input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.shipping-method.selected {
+    border-color: var(--primary);
+    background: rgba(232, 163, 184, 0.1);
+}
+
+.shipping-method-info {
+    flex: 1;
+}
+
+.shipping-method-name {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.shipping-method-desc {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.shipping-method-cost {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+/* ────────────────────────────────────────────────────────
+   PAYMENT METHODS
+   ──────────────────────────────────────────────────────── */
+
+.payment-methods {
+    display: grid;
+    gap: 12px;
+}
+
+.payment-option {
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background: rgba(232, 163, 184, 0.05);
+}
+
+.payment-option.recommended {
+    border-color: var(--primary);
+    background: rgba(232, 163, 184, 0.08);
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.payment-option-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.payment-icon {
+    font-size: 24px;
+    min-width: 32px;
+}
+
+.payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.payment-title {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.payment-desc {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* ────────────────────────────────────────────────────────
+   REVIEW SECTION
+   ──────────────────────────────────────────────────────── */
+
+.review-section {
+    display: grid;
+    gap: 16px;
+}
+
+.review-card {
+    padding: 16px;
+    background: var(--secondary);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    position: relative;
+}
+
+.review-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.review-content {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.edit-btn {
+    font-size: 12px;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.edit-btn:hover {
+    color: var(--primary-dark);
+}
+
+/* ────────────────────────────────────────────────────────
+   BUTTONS
+   ──────────────────────────────────────────────────────── */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+    flex: 1;
+}
+
+.btn-success:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-link {
+    background: none;
+    color: var(--primary);
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+.btn-arrow {
+    font-size: 16px;
+}
+
+.btn-next,
+.btn-back {
+    justify-content: space-between;
+}
+
+.final-actions {
+    padding-top: 32px;
+}
+
+/* ────────────────────────────────────────────────────────
+   ORDER SUMMARY (STICKY)
+   ──────────────────────────────────────────────────────── */
+
+.order-summary-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.sticky {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.order-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--secondary);
+    border-bottom: 2px solid var(--border);
+}
+
+.order-summary-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.edit-cart-link {
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.edit-cart-link:hover {
+    text-decoration: underline;
+}
+
+.cart-items-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-items {
+    padding: 16px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    background: var(--secondary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cart-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.cart-item-qty {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.cart-item-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.loading-state {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* ────────────────────────────────────────────────────────
+   PRICE BREAKDOWN
+   ──────────────────────────────────────────────────────── */
+
+.price-breakdown {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.price-row:last-child {
+    margin-bottom: 0;
+}
+
+.price-label {
+    font-weight: 500;
+}
+
+.price-value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.price-value.discount {
+    color: var(--error);
+}
+
+.discount-row .price-value {
+    color: var(--error);
+}
+
+.total-row {
+    padding: 12px 0;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.total-row .price-label {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.total-row .price-value {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+/* ────────────────────────────────────────────────────────
+   COUPON SECTION
+   ──────────────────────────────────────────────────────── */
+
+.coupon-section {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.coupon-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.coupon-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.coupon-btn {
+    padding: 10px 16px;
+    background: var(--secondary);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.coupon-btn:hover {
+    background: white;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.coupon-message {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.coupon-message.success {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--success);
+}
+
+.coupon-message.error {
+    background: rgba(244, 67, 54, 0.1);
+    color: var(--error);
+}
+
+/* ────────────────────────────────────────────────────────
+   ORDER NOTES
+   ──────────────────────────────────────────────────────── */
+
+.order-notes-section {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-notes-section textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 60px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+/* ────────────────────────────────────────────────────────
+   TRUST BADGES
+   ──────────────────────────────────────────────────────── */
+
+.trust-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(232, 163, 184, 0.05);
+    border-radius: 8px;
+}
+
+.badge {
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* ────────────────────────────────────────────────────────
+   RESPONSIVE DESIGN
+   ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-right {
+        order: -1;
+        margin-bottom: 20px;
+    }
+
+    .sticky {
+        position: static;
+        max-height: none;
+    }
+
+    .order-summary-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .order-summary-header {
+        grid-column: 1 / -1;
+    }
+
+    .cart-items-container {
+        grid-column: 1 / -1;
+        max-height: none;
+    }
+
+    .price-breakdown {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout-wrapper {
+        padding: 12px;
+    }
+
+    .progress-steps {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .progress-line {
+        width: 20px;
+    }
+
+    .checkout-step {
+        padding: 20px;
+    }
+
+    .step-title {
+        font-size: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .order-summary-card {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-header {
+        grid-column: auto;
+    }
+
+    .cart-items-container {
+        grid-column: auto;
+    }
+
+    .price-breakdown {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .progress-steps {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .progress-line {
+        width: 2px;
+        height: 20px;
+        margin: 0;
+    }
+
+    .step-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .step-label {
+        font-size: 11px;
+    }
+
+    .checkout-step {
+        padding: 16px;
+    }
+
+    .step-title {
+        font-size: 18px;
+    }
+
+    .form-input {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+/* ────────────────────────────────────────────────────────
+   LOADING SPINNER
+   ──────────────────────────────────────────────────────── */
+
+.loading-spinner {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+}
+
+/* ────────────────────────────────────────────────────────
+   LINKS
+   ──────────────────────────────────────────────────────── */
+
+.link {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script>
+// ============================================================
+// CHECKOUT PAGE JAVASCRIPT - GirlsAuraa
+// ============================================================
+
+const TAX_RATE = 0.18;
+let checkoutState = {
+    currentStep: 1,
+    cartData: null,
+    shippingData: {},
+    paymentMethod: 'razorpay',
+    shippingMethod: null,
+    couponData: null,
+    totalAmount: 0
+};
+
+// ────────────────────────────────────────────────────────
+// INITIALIZATION
+// ────────────────────────────────────────────────────────
+
+document.addEventListener('DOMContentLoaded', async function() {
+    console.log('[Checkout] Page loaded');
+    
+    // Load cart data
+    await loadCartData();
+    
+    // Load shipping methods
+    loadShippingMethods();
+    
+    // Setup event listeners
+    setupEventListeners();
+    
+    // Load payment options
+    setupPaymentMethods();
+    
+    // Initialize form with user data
+    prefillUserData();
+    
+    console.log('[Checkout] Initialization complete');
+});
+
+// ────────────────────────────────────────────────────────
+// CART DATA LOADING
+// ────────────────────────────────────────────────────────
+
+async function loadCartData() {
+    try {
+        const response = await fetch('{% url "get_cart_info" %}');
+        const data = await response.json();
+        
+        if (data.success) {
+            checkoutState.cartData = data;
+            displayCartItems(data);
+            updateOrderSummary(data);
+            console.log('[Checkout] Cart loaded:', data);
+        } else {
+            console.error('[Checkout] Failed to load cart');
+            showEmptyCart();
+        }
+    } catch (error) {
+        console.error('[Checkout] Cart loading error:', error);
+        showEmptyCart();
+    }
+}
+
+function displayCartItems(data) {
+    const container = document.getElementById('cart-items-list');
+    
+    if (!data.items || data.items.length === 0) {
+        showEmptyCart();
+        return;
+    }
+    
+    const itemsHtml = data.items.map(item => `
+        <div class="cart-item">
+            ${item.product_img ? `
+                <div class="cart-item-image">
+                    <img src="${item.product_img}" alt="${item.product_name}">
+                </div>
+            ` : ''}
+            <div class="cart-item-info">
+                <div class="cart-item-name">${item.product_name}</div>
+                <div class="cart-item-qty">Qty: ${item.quantity}</div>
+                <div class="cart-item-price">₹${(item.subtotal).toFixed(2)}</div>
+            </div>
+        </div>
+    `).join('');
+    
+    container.innerHTML = itemsHtml;
+}
+
+function updateOrderSummary(data) {
+    const subtotal = parseFloat(data.total_price) || 0;
+    const shippingCost = checkoutState.shippingMethod?.cost || 0;
+    const discount = checkoutState.couponData?.discount || 0;
+    const subtotalAfterDiscount = subtotal - discount;
+    const tax = subtotalAfterDiscount * TAX_RATE;
+    const total = subtotalAfterDiscount + shippingCost + tax;
+    
+    // Update summary
+    document.getElementById('summary-subtotal').textContent = '₹' + subtotal.toFixed(2);
+    
+    if (discount > 0) {
+        document.getElementById('summary-discount').textContent = '-₹' + discount.toFixed(2);
+        document.getElementById('discount-row').style.display = 'flex';
+    } else {
+        document.getElementById('discount-row').style.display = 'none';
+    }
+    
+    const shippingText = shippingCost === 0 ? 'FREE' : '₹' + shippingCost.toFixed(2);
+    document.getElementById('summary-shipping').textContent = shippingText;
+    document.getElementById('summary-tax').textContent = '₹' + tax.toFixed(2);
+    document.getElementById('summary-total').textContent = '₹' + total.toFixed(2);
+    
+    checkoutState.totalAmount = total;
+}
+
+function showEmptyCart() {
+    const container = document.getElementById('cart-items-list');
+    container.innerHTML = `
+        <div class="loading-state">
+            <p style="color: #f44336;">Your cart is empty</p>
+            <a href="{% url 'shop' %}" style="color: #E8A3B8; text-decoration: none;">Continue Shopping</a>
+        </div>
+    `;
+}
+
+// ────────────────────────────────────────────────────────
+// SHIPPING METHODS
+// ────────────────────────────────────────────────────────
+
+function loadShippingMethods() {
+    const container = document.getElementById('shipping-methods-container');
+    
+    // Mock shipping methods (replace with API call)
+    const methods = [
+        {
+            id: 1,
+            name: 'Standard Shipping',
+            description: '5-7 business days',
+            cost: 0,
+            days: '5-7'
+        },
+        {
+            id: 2,
+            name: 'Express Shipping',
+            description: '2-3 business days',
+            cost: 99,
+            days: '2-3'
+        },
+        {
+            id: 3,
+            name: 'Overnight Shipping',
+            description: 'Next business day',
+            cost: 299,
+            days: '1'
+        }
+    ];
+    
+    const html = methods.map(method => `
+        <label class="shipping-method" data-method-id="${method.id}">
+            <input type="radio" name="shipping_method" value="${method.id}">
+            <div class="shipping-method-info">
+                <div class="shipping-method-name">${method.name}</div>
+                <div class="shipping-method-desc">${method.description}</div>
+            </div>
+            <div class="shipping-method-cost">
+                ${method.cost === 0 ? 'FREE' : '₹' + method.cost}
+            </div>
+        </label>
+    `).join('');
+    
+    container.innerHTML = html;
+    
+    // Setup shipping method selection
+    document.querySelectorAll('.shipping-method').forEach(el => {
+        el.addEventListener('change', function() {
+            const methodId = this.dataset.methodId;
+            checkoutState.shippingMethod = methods.find(m => m.id == methodId);
+            updateOrderSummary(checkoutState.cartData);
+        });
+    });
+    
+    // Select first method by default
+    document.querySelector('.shipping-method input').checked = true;
+    checkoutState.shippingMethod = methods[0];
+}
+
+// ────────────────────────────────────────────────────────
+// PAYMENT METHODS
+// ────────────────────────────────────────────────────────
+
+function setupPaymentMethods() {
+    document.querySelectorAll('.payment-option input[type="radio"]').forEach(el => {
+        el.addEventListener('change', function() {
+            checkoutState.paymentMethod = this.value;
+            console.log('[Checkout] Payment method selected:', this.value);
+        });
+    });
+}
+
+// ────────────────────────────────────────────────────────
+// FORM NAVIGATION
+// ────────────────────────────────────────────────────────
+
+function setupEventListeners() {
+    // Next/Back buttons
+    document.querySelectorAll('.btn-next').forEach(btn => {
+        btn.addEventListener('click', handleNextStep);
+    });
+    
+    document.querySelectorAll('.btn-back').forEach(btn => {
+        btn.addEventListener('click', handlePrevStep);
+    });
+    
+    // Edit buttons in review
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const step = this.dataset.editStep;
+            goToStep(parseInt(step));
+        });
+    });
+    
+    // Coupon application
+    document.getElementById('apply-coupon-btn').addEventListener('click', applyCoupon);
+    document.getElementById('coupon-code-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') applyCoupon();
+    });
+    
+    // Form submission
+    document.getElementById('checkout-form').addEventListener('submit', handleOrderSubmit);
+}
+
+function handleNextStep(e) {
+    e.preventDefault();
+    const nextStep = parseInt(this.dataset.nextStep);
+    
+    // Validate current step
+    if (validateStep(checkoutState.currentStep)) {
+        goToStep(nextStep);
+    }
+}
+
+function handlePrevStep(e) {
+    e.preventDefault();
+    const prevStep = parseInt(this.dataset.prevStep);
+    goToStep(prevStep);
+}
+
+function validateStep(step) {
+    const form = document.getElementById('checkout-form');
+    
+    switch(step) {
+        case 1: // Shipping Address
+            const inputs = document.querySelectorAll('.checkout-step[data-step="1"] .form-input');
+            let valid = true;
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    valid = false;
+                    showFieldError(input);
+                } else {
+                    clearFieldError(input);
+                }
+            });
+            return valid;
+        
+        case 2: // Shipping Method
+            const shippingSelected = document.querySelector('input[name="shipping_method"]:checked');
+            return !!shippingSelected;
+        
+        case 3: // Payment Method
+            return true;
+        
+        default:
+            return true;
+    }
+}
+
+function goToStep(step) {
+    // Update progress
+    document.querySelectorAll('.progress-step').forEach((el, index) => {
+        el.classList.remove('active', 'completed');
+        if (index + 1 < step) el.classList.add('completed');
+        if (index + 1 === step) el.classList.add('active');
+    });
+    
+    // Update steps
+    document.querySelectorAll('.checkout-step').forEach(el => {
+        el.classList.remove('active');
+    });
+    document.querySelector(`.checkout-step[data-step="${step}"]`).classList.add('active');
+    
+    // Update review if on final step
+    if (step === 4) {
+        updateReviewSection();
+    }
+    
+    checkoutState.currentStep = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ────────────────────────────────────────────────────────
+// FORM VALIDATION
+// ────────────────────────────────────────────────────────
+
+function showFieldError(input) {
+    const error = input.nextElementSibling;
+    if (error && error.classList.contains('form-error')) {
+        error.textContent = input.validationMessage || 'This field is invalid';
+        error.classList.add('show');
+    }
+    input.style.borderColor = '#f44336';
+}
+
+function clearFieldError(input) {
+    const error = input.nextElementSibling;
+    if (error && error.classList.contains('form-error')) {
+        error.classList.remove('show');
+    }
+    input.style.borderColor = '';
+}
+
+// ────────────────────────────────────────────────────────
+// COUPON APPLICATION
+// ────────────────────────────────────────────────────────
+
+async function applyCoupon() {
+    const code = document.getElementById('coupon-code-input').value.trim();
+    const msgEl = document.getElementById('coupon-message');
+    
+    if (!code) {
+        showCouponMessage('Please enter a coupon code', 'error');
+        return;
+    }
+    
+    try {
+        const response = await fetch('{% url "apply_coupon" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({ code })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            checkoutState.couponData = {
+                code: data.code,
+                discount: data.discount
+            };
+            showCouponMessage(`${data.code} applied! Saved ₹${data.discount.toFixed(2)}`, 'success');
+            updateOrderSummary(checkoutState.cartData);
+        } else {
+            showCouponMessage(data.message || 'Invalid coupon code', 'error');
+        }
+    } catch (error) {
+        console.error('Coupon error:', error);
+        showCouponMessage('Error applying coupon', 'error');
+    }
+}
+
+function showCouponMessage(message, type) {
+    const msgEl = document.getElementById('coupon-message');
+    msgEl.textContent = message;
+    msgEl.className = `coupon-message ${type}`;
+    msgEl.style.display = 'block';
+    
+    if (type === 'success') {
+        setTimeout(() => msgEl.style.display = 'none', 3000);
+    }
+}
+
+// ────────────────────────────────────────────────────────
+// REVIEW SECTION
+// ────────────────────────────────────────────────────────
+
+function updateReviewSection() {
+    // Shipping Address Review
+    const shippingText = `
+        <strong>${document.getElementById('first_name').value} ${document.getElementById('last_name').value}</strong><br>
+        ${document.getElementById('street_address').value}<br>
+        ${document.getElementById('city').value}, ${document.getElementById('state').value} ${document.getElementById('postal_code').value}<br>
+        <strong>Phone:</strong> ${document.getElementById('phone').value}
+    `;
+    document.getElementById('review-shipping-text').innerHTML = shippingText;
+    
+    // Shipping Method Review
+    const shippingMethod = checkoutState.shippingMethod;
+    const methodText = shippingMethod ? 
+        `${shippingMethod.name} (${shippingMethod.days} days) - ${shippingMethod.cost === 0 ? 'FREE' : '₹' + shippingMethod.cost}` : 
+        'Not selected';
+    document.getElementById('review-method-text').innerHTML = methodText;
+    
+    // Payment Method Review
+    const paymentText = document.querySelector(`input[name="payment_method"]:checked`).parentElement.querySelector('.payment-title').textContent;
+    document.getElementById('review-payment-text').innerHTML = paymentText;
+}
+
+// ────────────────────────────────────────────────────────
+// PREFILL USER DATA
+// ────────────────────────────────────────────────────────
+
+function prefillUserData() {
+    // This would fetch from user profile if available
+    // For now, it's already populated via Django template context
+    console.log('[Checkout] User data prefilled');
+}
+
+// ────────────────────────────────────────────────────────
+// ORDER SUBMISSION
+// ────────────────────────────────────────────────────────
+
+async function handleOrderSubmit(e) {
+    e.preventDefault();
+    
+    // Validate terms
+    if (!document.getElementById('agree_terms').checked) {
+        alert('Please agree to Terms & Conditions');
+        return;
+    }
+    
+    // Collect form data
+    const formData = new FormData(document.getElementById('checkout-form'));
+    const shippingData = Object.fromEntries(formData);
+    
+    console.log('[Checkout] Submitting order with data:', shippingData);
+    
+    // For now, proceed to Razorpay payment
+    initiatePayment();
+}
+
+async function initiatePayment() {
+    console.log('[Payment] Initiating payment');
+    
+    const amount = Math.round(checkoutState.totalAmount * 100); // Convert to paise
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const name = `${document.getElementById('first_name').value} ${document.getElementById('last_name').value}`;
+    
+    try {
+        const response = await fetch('{% url "create_razorpay_order" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                amount: amount / 100,
+                currency: 'INR'
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success && data.order_id) {
+            openRazorpayCheckout(amount, data.order_id, email, phone, name);
+        } else {
+            alert('Error creating payment order. Please try again.');
+        }
+    } catch (error) {
+        console.error('[Payment] Error:', error);
+        alert('Payment error. Please try again.');
+    }
+}
+
+function openRazorpayCheckout(amount, orderId, email, phone, name) {
+    console.log('[Payment] Opening Razorpay');
+    
+    const options = {
+        key: '{{ RAZORPAY_KEY_ID }}',
+        amount: amount,
+        currency: 'INR',
+        name: 'GirlsAuraa',
+        description: 'Checkout Purchase',
+        order_id: orderId,
+        handler: function(response) {
+            handlePaymentSuccess(response);
+        },
+        prefill: {
+            name: name,
+            email: email,
+            contact: phone
+        },
+        theme: {
+            color: '#E8A3B8'
+        },
+        retry: {
+            enabled: true,
+            max_count: 3
+        }
+    };
+    
+    try {
+        const razorpay = new Razorpay(options);
+        razorpay.open();
+    } catch (error) {
+        console.error('[Payment] Razorpay error:', error);
+        alert('Payment gateway error: ' + error.message);
+    }
+}
+
+function handlePaymentSuccess(response) {
+    console.log('[Payment] Success:', response);
+    
+    // Store and proceed to verification
+    localStorage.setItem('payment_id', response.razorpay_payment_id);
+    localStorage.setItem('order_id', response.razorpay_order_id);
+    
+    verifyPayment(response);
+}
+
+async function verifyPayment(response) {
+    const form = document.getElementById('checkout-form');
+    const formData = new FormData(form);
+    
+    formData.append('razorpay_payment_id', response.razorpay_payment_id);
+    formData.append('razorpay_order_id', response.razorpay_order_id);
+    formData.append('razorpay_signature', response.razorpay_signature);
+    
+    try {
+        const verifyResponse = await fetch('{% url "verify_razorpay_payment" %}', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await verifyResponse.json();
+        
+        if (data.success) {
+            window.location.href = '{% url "order_success" %}?order_id=' + data.order_id;
+        } else {
+            alert('Payment verification failed: ' + data.message);
+        }
+    } catch (error) {
+        console.error('[Payment] Verification error:', error);
+        alert('Error verifying payment');
+    }
+}
+</script>
+
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+{% endblock %}

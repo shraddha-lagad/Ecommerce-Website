@@ -1,0 +1,125 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card text-center">
+                <div class="card-body p-5">
+                    <div style="font-size: 4em; color: #28a745; margin-bottom: 20px;">
+                        ✓
+                    </div>
+                    
+                    <h1 class="card-title mb-3">Order Confirmed!</h1>
+                    
+                    <p class="text-muted mb-4">
+                        Thank you for your purchase. Your order has been successfully placed.
+                    </p>
+                    
+                    <div class="bg-light p-4 rounded mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Order ID</strong></p>
+                                <p style="font-size: 1.2em; color: #0066cc;">{{ order_id }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Payment ID</strong></p>
+                                <p style="font-size: 0.9em; color: #666;">
+                                    {{ payment.razorpay_payment_id|truncatechars:20 }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if payment %}
+                    <div class="mb-4">
+                        <h5 class="mb-3">Order Details</h5>
+                        <table class="table">
+                            <tr>
+                                <td><strong>Shipped to:</strong></td>
+                                <td>{{ payment.shipping_name }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Address:</strong></td>
+                                <td>
+                                    {{ payment.shipping_address }}<br>
+                                    {{ payment.shipping_city }}, {{ payment.shipping_state }} {{ payment.shipping_postal_code }}<br>
+                                    {{ payment.shipping_country }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contact:</strong></td>
+                                <td>
+                                    {{ payment.shipping_email }}<br>
+                                    {{ payment.shipping_phone }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Amount:</strong></td>
+                                <td style="font-size: 1.2em; color: #28a745;">₹{{ payment.amount }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Payment Status:</strong></td>
+                                <td>
+                                    <span class="badge bg-success">{{ payment.get_status_display }}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Order Date:</strong></td>
+                                <td>{{ payment.created_at|date:"d M Y, H:i" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="alert alert-info">
+                        <p class="mb-0">
+                            📧 A confirmation email has been sent to <strong>{{ payment.shipping_email }}</strong>
+                        </p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'mainpage' %}" class="btn btn-primary btn-lg me-2">
+                            Continue Shopping
+                        </a>
+                        <a href="{% url 'orders' %}" class="btn btn-outline-primary btn-lg">
+                            View Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center text-muted">
+                <p>
+                    Questions about your order? 
+                    <a href="{% url 'mainpage' %}#contact">Contact us</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: none;
+    }
+    
+    .table {
+        margin-bottom: 0;
+    }
+    
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .table td:first-child {
+        width: 30%;
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

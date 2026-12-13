@@ -1,0 +1,42 @@
+{% load static %}
+
+<!-- Product Card with DRF API -->
+<article class="product-card">
+    <span class="product-offer">23% OFF</span>
+    
+    <button class="heart" data-wish="{{ product.id }}" onclick="toggleWishlist({{ product.id }}); return false;">
+        ♡
+    </button>
+    
+    <a href="/product/?id={{ product.id }}" class="product-img">
+        {% if product.product_img %}
+        <img src="{{ product.product_img.url }}" alt="{{ product.product_name }}">
+        {% else %}
+        <p>No image</p>
+        {% endif %}
+    </a>
+    
+    <div class="product-info">
+        <div class="rating">
+            ★ 4.8 <span>(124 ratings)</span>
+        </div>
+        
+        <h3>{{ product.product_name }}</h3>
+        
+        <div class="price">
+            {% if product.discount_price %}
+            ₹{{ product.discount_price }}
+            <span class="old-price">₹{{ product.price }}</span>
+            {% else %}
+            ₹{{ product.price }}
+            {% endif %}
+        </div>
+        
+        <p class="delivery-note">Free delivery</p>
+        
+        <!-- Add to Cart Button (DRF API) -->
+        <button type="button" class="card-add" onclick="addToCart({{ product.id }}, 1)">
+            Add to Cart
+        </button>
+    </div>
+</article>

@@ -1,0 +1,194 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}{{ product.product_name }} | GirlsAuraa{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'shop' %}">Shop</a></li>
+            <li class="breadcrumb-item active">{{ product.product_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4">
+            {% if product.product_img %}
+            <div class="product-image-container">
+                <img src="{{ product.product_img.url }}" alt="{{ product.product_name }}" class="img-fluid rounded">
+            </div>
+            {% else %}
+            <div class="alert alert-info">No image available for this product</div>
+            {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <div class="product-details">
+                <!-- Category -->
+                <div class="text-muted">{{ product.category.category_name }}</div>
+
+                <!-- Title -->
+                <h1 class="mb-3">{{ product.product_name }}</h1>
+
+                <!-- Rating -->
+                <div class="mb-3">
+                    <span class="badge bg-warning text-dark">★ 4.8</span>
+                    <small class="text-muted">(124 verified ratings)</small>
+                </div>
+
+                <!-- Price -->
+                <div class="price-section mb-4">
+                    <h2 class="mb-2">
+                        <span class="current-price">₹{{ product.get_price }}</span>
+                        {% if product.discount_price and product.price != product.discount_price %}
+                        <span class="old-price text-muted text-decoration-line-through">₹{{ product.price }}</span>
+                        {% endif %}
+                    </h2>
+                    <p class="text-success">
+                        <strong>Free delivery</strong> on all orders
+                    </p>
+                </div>
+
+                <!-- Description -->
+                {% if product.description %}
+                <div class="mb-4">
+                    <h5>Product Description</h5>
+                    <p>{{ product.description }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Stock Status -->
+                <div class="mb-4">
+                    {% if product.is_available %}
+                        {% if product.stock > 0 %}
+                        <span class="badge bg-success">In Stock ({{ product.stock }} available)</span>
+                        {% else %}
+                        <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    {% else %}
+                    <span class="badge bg-secondary">Unavailable</span>
+                    {% endif %}
+                </div>
+
+                <!-- Add to Cart Form -->
+                {% if product.is_available and product.stock > 0 %}
+                <div class="mb-4">
+                    <form method="POST" action="{% url 'add_to_cart' %}" class="add-to-cart-form">
+                        {% csrf_token %}
+                        
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        
+                        <div class="row">
+                            <div class="col-auto">
+                                <label for="quantity" class="form-label">Quantity:</label>
+                                <input 
+                                    type="number" 
+                                    id="quantity"
+                                    name="quantity" 
+                                    value="1" 
+                                    min="1" 
+                                    max="{{ product.stock }}"
+                                    class="form-control"
+                                    style="width: 100px;"
+                                    required
+                                >
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary btn-lg mt-2">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- Wishlist Button -->
+                <div class="mb-4">
+                    <button class="btn btn-outline-danger" onclick="toggleWish({{ product.id }})">
+                        ♡ Add to Wishlist
+                    </button>
+                </div>
+
+                <!-- Offers -->
+                <div class="alert alert-light border">
+                    <h5>Offers for you</h5>
+                    <ul class="list-unstyled">
+                        <li>✨ Extra 10% off on 2 or more items</li>
+                        <li>🚚 Free delivery on orders above ₹999</li>
+                        <li>↩ Easy 7-day returns</li>
+                    </ul>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Why buy from us?</h5>
+                        <ul class="list-unstyled">
+                            <li>✓ Authentic products</li>
+                            <li>✓ Secure checkout</li>
+                            <li>✓ Fast shipping</li>
+                            <li>✓ Easy returns</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+    <div class="mt-5">
+        <h3 class="mb-4">You may also like</h3>
+        <div class="row">
+            {% for related in related_products %}
+            <div class="col-md-3 mb-4">
+                {% include 'includes/product_card.html' with product=related %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .product-image-container {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .product-details h1 {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    
+    .price-section .current-price {
+        font-size: 2em;
+        font-weight: 700;
+        color: #28a745;
+    }
+    
+    .price-section .old-price {
+        font-size: 1.2em;
+        margin-left: 10px;
+    }
+    
+    .add-to-cart-form {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+        margin-bottom: 30px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,12 @@
+{# Static tags are available project-wide. #}
+{% extends 'base.html' %}
+{% block title %}Profile | GirlsAuraa{% endblock %}{% block page %}profile{% endblock %}
+{% block content %}<main class="container section">
+    <div class="eyebrow">Your account</div>
+    <h1 class="page-title">Hello, Aarohi</h1>
+    <div class="profile-nav"><button>Profile</button><a href="{% url 'orders' %}"><button>Order history</button></a><a
+            href="{% url 'wishlist' %}"><button>Wishlist</button></a></div>
+    <div id="profileContent"></div>
+</main>{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'script.js' %}"></script>{% endblock %}

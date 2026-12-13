@@ -1,0 +1,5 @@
+{# Static tags are available project-wide. #}
+{% extends 'base.html' %}
+{% block title %}My Orders | GirlsAuraa{% endblock %}{% block page %}orders{% endblock %}
+{% block content %}<main class="container section"><div class="eyebrow">Your purchases</div><h1 class="page-title">My orders</h1><div id="ordersContent"></div></main>{% endblock %}
+{% block page_scripts %}<script src="{% static 'script.js' %}"></script>{% endblock %}
