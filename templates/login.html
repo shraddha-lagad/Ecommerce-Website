@@ -1,7 +1,7 @@
 {# Static tags are available project-wide. #}
 {% extends 'base.html' %}
 {% load static %}
-{% load socialaccount %}
+<!-- {% load socialaccount %} -->
 
 {% block title %}Login | GirlsAuraa{% endblock %}
 
@@ -64,9 +64,9 @@
         <div class="divider">or</div>
 
         <!-- Google OAuth Button -->
-        <a href="{% provider_login_url 'google' %}" class="btn google full-btn">
+        <!-- <a href="{% provider_login_url 'google' %}" class="btn google full-btn">
             G&nbsp; Continue with Google
-        </a>
+        </a> -->
 
         <p style="text-align:center">
             New here? <a class="text-link" href="{% url 'register' %}">Create an account</a>
