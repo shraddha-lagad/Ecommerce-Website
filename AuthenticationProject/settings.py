@@ -35,12 +35,9 @@ SECRET_KEY = os.getenv(
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv(
-        'ALLOWED_HOSTS',
-        'localhost,127.0.0.1,0.0.0.0,testserver'
-    ).split(',')
-    if host.strip()
+    'localhost',
+    '127.0.0.1',
+    '.vercel.app',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -215,16 +212,25 @@ LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
+# EMAIL_HOST = "smtp.gmail.com"
+# EMAIL_PORT = 465
+# EMAIL_USE_SSL = True
+# EMAIL_HOST_USER = "shraddhalagad123@gmail.com"
+# EMAIL_HOST_PASSWORD ="xaal dvvh evgv kbhq"
+
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
-EMAIL_HOST_USER = "shraddhalagad123@gmail.com"
-EMAIL_HOST_PASSWORD ="xaal dvvh evgv kbhq"
 
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 # ─────────────── Razorpay Configuration ─────────────────────────────────
-RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', 'rzp_test_Tn5FmU5HcJHcZ7')
-RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', 'bGmamdOkDY0RBvS84UlMCmyV')
+# RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', 'rzp_test_Tn5FmU5HcJHcZ7')
+# RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', 'bGmamdOkDY0RBvS84UlMCmyV')
+
+RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID')
+RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET')
 
 # ─────────────── Google OAuth Configuration ────────────────────────────────
 # Configure django-allauth for Google OAuth
