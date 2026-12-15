@@ -1,0 +1,258 @@
+@media(max-width:900px) {
+    .nav-links {
+        display: none
+    }
+
+    .menu-button {
+        display: block
+    }
+
+    .nav-search {
+        width: min(350px, 45vw)
+    }
+
+    .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 20px;
+        flex-direction: column;
+        align-items: start;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .categories,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .shop-layout {
+        grid-template-columns: 1fr
+    }
+
+    .filters {
+        display: none
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+        gap: 25px
+    }
+
+    .detail-image {
+        height: 450px
+    }
+
+    .cart-layout,
+    .checkout-layout,
+    .profile-layout {
+        grid-template-columns: 1fr
+    }
+
+    .footer-grid {
+        grid-template-columns: 2fr 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .nav-inner {
+        gap: 12px;
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding: 8px 0
+    }
+
+    .brand {
+        font-size: 1.35rem
+    }
+
+    .nav-search {
+        order: 3;
+        width: 100%;
+        margin: 0
+    }
+
+    .nav-actions {
+        gap: 10px
+    }
+
+    .nav-actions .login-link {
+        display: none
+    }
+
+    .hero {
+        min-height: 460px
+    }
+
+    .section {
+        padding: 55px 0
+    }
+
+    .categories,
+    .product-grid,
+    .testimonials {
+        grid-template-columns: 1fr
+    }
+
+    .product-img {
+        height: 320px
+    }
+
+    .section-head {
+        align-items: start;
+        flex-direction: column
+    }
+
+    .promo {
+        padding: 32px 25px
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .detail-image {
+        height: 390px
+    }
+
+    .detail-info h1 {
+        font-size: 2.15rem
+    }
+
+    .cart-item {
+        grid-template-columns: 78px 1fr
+    }
+
+    .cart-thumb {
+        width: 78px;
+        height: 92px
+    }
+
+    .cart-item>.price-block {
+        grid-column: 2
+    }
+
+    .address-grid {
+        grid-template-columns: 1fr
+    }
+
+    .address-grid .wide {
+        grid-column: span 1
+    }
+
+    .toolbar {
+        flex-direction: column
+    }
+
+    .select-field {
+        width: 100%
+    }
+
+    .newsletter form {
+        border-radius: 12px;
+        flex-direction: column;
+        background: transparent;
+        gap: 8px
+    }
+
+    .newsletter input {
+        border-radius: 9px
+    }
+
+    .newsletter .btn {
+        width: 100%
+    }
+}
+
+/* SHOP PAGE PRODUCT CARDS ONLY */
+
+.shop-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.shop-product-grid .product-card {
+    min-height: 0 !important;
+    height: 340px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    position: relative;
+}
+
+.shop-product-grid .product-img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: 175px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.shop-product-grid .product-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shop-product-grid .product-info {
+    position: relative;
+    margin-top: 0;
+    padding: 10px 12px;
+    width: 100%;
+    flex: 1;
+    background: #fff;
+    color: #321323;
+}
+
+.shop-product-grid .product-info h3 {
+    color: #321323;
+    font-size: 15px;
+    white-space: normal;
+}
+
+.shop-product-grid .rating span {
+    color: #777;
+}
+
+.shop-product-grid .price {
+    color: #321323;
+    margin: 5px 0;
+}
+
+.shop-product-grid .old-price {
+    color: #888;
+}
+
+.shop-product-grid .product-info .delivery-note {
+    color: #666;
+}
+
+.shop-product-grid .card-add {
+    background: #8d1f50;
+    color: #fff;
+    border: none;
+    padding: 8px;
+}
+
+@media (max-width: 768px) {
+    .shop-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shop-product-grid .product-card {
+        height: 320px;
+    }
+
+    .shop-product-grid .product-img {
+        height: 145px;
+    }
+}
